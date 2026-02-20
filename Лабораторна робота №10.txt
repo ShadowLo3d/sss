@@ -1,0 +1,51 @@
+#include <iostream>
+#include <vector>
+#include <cmath>  // Для sin, cos, tan, etc.
+
+using namespace std;
+
+int main() {
+    int k;
+    cout << "Введіть k: ";
+    cin >> k;
+
+    int N = 4 * k;
+    vector<double> v(N);
+
+    cout << "Введіть масив v з " << N << " елементів:" << endl;
+    for (int i = 0; i < N; ++i) {
+        cin >> v[i];
+    }
+
+    // Обчислюємо g1
+    double g1 = 0;
+    for (int i = 0; i < k; ++i) {
+        g1 += v[4*i]; // v_4i у 0-індексації це v[4*i]
+    }
+
+    // Обчислюємо g2
+    double g2 = 0;
+    for (int i = 0; i < k; ++i) {
+        g2 += sin(v[4*i + 1]) + cos(v[4*i + 1]);
+    }
+
+    // Обчислюємо g3
+    double g3 = g1;
+    for (int i = 0; i < k; ++i) {
+        g3 += tan(v[4*i + 2]) + 1.0 / tan(v[4*i + 1]);  // tg = tan, ctg = 1/tan
+    }
+
+    // Обчислюємо g4
+    double g4 = 0;
+    for (int i = 0; i < k; ++i) {
+        g4 += v[4*i + 3] + v[4*i + 2] + v[4*i + 1];
+    }
+
+    cout << "Вектор g:" << endl;
+    cout << "g1 = " << g1 << endl;
+    cout << "g2 = " << g2 << endl;
+    cout << "g3 = " << g3 << endl;
+    cout << "g4 = " << g4 << endl;
+
+    return 0;
+}
